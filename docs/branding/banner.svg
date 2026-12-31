@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 250" width="772" height="250">
+<rect width="772" height="250" fill="#16335c"/>
+<circle cx="700" cy="125" r="190" fill="#1b3f72"/>
+<g transform="translate(640 125) scale(0.95)"><circle cx="0" cy="0" r="100" fill="#f4f1ea"/>
+<circle cx="0" cy="0" r="80" fill="#1b2a4a" stroke="#f4f1ea" stroke-width="0"/>
+<circle cx="0" cy="0" r="60" fill="#d64545"/>
+<circle cx="0" cy="0" r="40" fill="#f4f1ea"/>
+<circle cx="0" cy="0" r="22" fill="#f2b632"/>
+</g>
+<g transform="rotate(-20 640 125)"><rect x="640" y="121" width="170" height="8" rx="4" fill="#e9e4d6"/></g>
+<text x="40" y="95" font-family="Georgia,serif" font-weight="bold" font-size="54" fill="#f4f1ea">ClubQuiver</text>
+<text x="42" y="128" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#f2b632">for Golden Records</text>
+<text x="42" y="168" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#e9e4d6">Club records, personal bests and handicaps</text>
+<text x="42" y="190" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#e9e4d6">on your archery club's website.</text>
+<g transform="translate(300 40) scale(.55)" opacity="0"></g>
+</svg>
