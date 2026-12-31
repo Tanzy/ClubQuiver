@@ -1,0 +1,67 @@
+.wp-block-clubquiver-club-records .grc-records__table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-block-end: 1.5em;
+	font-variant-numeric: tabular-nums;
+}
+
+.wp-block-clubquiver-club-records caption {
+	text-align: start;
+	font-weight: 600;
+	padding-block-end: 0.4em;
+}
+
+.wp-block-clubquiver-club-records th,
+.wp-block-clubquiver-club-records td {
+	padding: 0.4em 0.6em;
+	border-block-end: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+	text-align: start;
+}
+
+.wp-block-clubquiver-club-records tbody th {
+	font-weight: inherit;
+}
+
+.wp-block-clubquiver-club-records .grc-num {
+	text-align: end;
+}
+
+.wp-block-clubquiver-club-records .grc-num,
+.wp-block-clubquiver-club-records time {
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.wp-block-clubquiver-club-records .grc-records__table {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+.wp-block-clubquiver-club-records .grc-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em 1.25em;
+	margin-block-end: 1.5em;
+}
+
+.wp-block-clubquiver-club-records .grc-filter__field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+	min-width: 10em;
+}
+
+.wp-block-clubquiver-club-records .grc-filter__label {
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.wp-block-clubquiver-club-records .grc-filter select {
+	font: inherit;
+	padding: 0.35em 0.5em;
+}
+
+.wp-block-clubquiver-club-records [hidden] {
+	display: none !important;
+}

@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  # Lets you build a plugin zip from any branch: Actions → CI → Run workflow.
+  workflow_dispatch:
+
+# Read-only token. Nothing here creates releases, tags or packages.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sodium, mbstring
+          coverage: none
+      # Dependencies are locked for PHP 7.4 (config.platform), so they install on every version tested.
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/phpunit
+      - run: for f in blocks/*/*.js; do node --check "$f"; done
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      # WordPress coding standards + PHP 7.4 compatibility (phpcs.xml.dist).
+      - run: vendor/bin/phpcs
+
+  # Builds the zip to upload in WordPress (Plugins → Add New → Upload Plugin).
+  # It is kept only as an artifact of this workflow run: download it from
+  # the run's Summary page. Only people with access to the
+  # repository can download it, and it is deleted after the retention
+  # period. Nothing is published as a release.
+  package:
+    needs: [test, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Lint the packaged files under the oldest supported PHP version.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+      - name: Build plugin package
+        id: build
+        run: bin/build-zip.sh
+      - name: Name the artifact
+        id: name
+        run: echo "name=clubquiver-${{ steps.build.outputs.version }}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      # Uploads build/, which holds a single clubquiver/ folder. The artifact
+      # GitHub serves is therefore a zip containing clubquiver/, which can be
+      # uploaded to WordPress as it is (no need to unzip it first).
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: build/
+          if-no-files-found: error
+          retention-days: 30
+
+  # The demo data add-on (addons/clubquiver-demo), a separate plugin zip for
+  # showing the plugin without an API key. Kept only as a workflow artifact.
+  package-demo:
+    needs: [test, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+      - name: Build demo add-on package
+        id: build
+        run: bin/build-demo-zip.sh
+      - name: Name the artifact
+        id: name
+        run: echo "name=clubquiver-demo-${{ steps.build.outputs.version }}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      # build-demo/ holds a single clubquiver-demo/ folder, so the artifact
+      # zip can be uploaded to WordPress as it is.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: build-demo/
+          if-no-files-found: error
+          retention-days: 30

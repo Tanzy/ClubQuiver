@@ -1,0 +1,142 @@
+name: Release to WordPress.org
+
+# Publishing a GitHub release publishes the plugin to the WordPress.org SVN
+# repository. Work goes into main as usual; when you want a release:
+#
+#   Releases → Draft a new release → choose or create a tag that is the new
+#   version (for example 1.0.1) on main → write the release notes → Publish.
+#
+# The version and the release notes are stamped into the plugin header,
+# readme.txt Stable tag and readme.txt changelog of the package that is
+# published, and a pull request then brings main up to date with the same
+# change. Pre-releases and drafts do nothing.
+#
+# Rehearse with Actions → Release to WordPress.org → Run workflow: it builds
+# the package and shows what would be committed to SVN, and commits nothing.
+#
+# One-time setup (Settings → Environments → New environment "wordpress-org"):
+#   secrets SVN_USERNAME and SVN_PASSWORD (your WordPress.org SVN password,
+#   under Account & Security on your WordPress.org profile). Optionally add
+#   yourself as a required reviewer so each release waits for your approval.
+#   Settings → Actions → General → "Allow GitHub Actions to create and
+#   approve pull requests" lets the sync-main job open its pull request.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to rehearse, for example 1.0.1'
+        required: true
+      notes:
+        description: 'Release notes to rehearse with'
+        required: false
+        default: 'Rehearsal'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Drafts never trigger "published"; pre-releases are skipped here.
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    environment: wordpress-org
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Work out the version and notes
+        id: version
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.event.release.tag_name }}
+          BODY: ${{ github.event.release.body }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_NOTES: ${{ inputs.notes }}
+        run: |
+          if [ "$EVENT" = "release" ]; then
+            VERSION="${TAG#v}"
+            printf '%s\n' "$BODY" > "$RUNNER_TEMP/notes.md"
+          else
+            VERSION="${INPUT_VERSION#v}"
+            printf '* %s\n' "$INPUT_NOTES" > "$RUNNER_TEMP/notes.md"
+          fi
+          echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Tag '$VERSION' must look like 1.2.3" >&2; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: sodium, mbstring
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      # Tests, lint and both package builds, on the commit being released.
+      - name: Run checks
+        run: composer check
+      - name: Stamp the version and release notes
+        run: bin/stamp-release.sh "${{ steps.version.outputs.version }}" "$RUNNER_TEMP/notes.md"
+      - name: Build plugin package
+        run: bin/build-zip.sh
+      # Pinned to a commit so an upstream change can't alter what gets your
+      # SVN password; Dependabot proposes updates. 10up's action copies the
+      # build directory to trunk, copies trunk to tags/<version>, copies
+      # .wordpress-org/ to assets/, and does nothing if the tag already exists.
+      - name: Publish to WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        with:
+          dry-run: ${{ github.event_name != 'release' }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: clubquiver
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_DIR: build/clubquiver
+
+  # Opens a pull request that puts the released version and changelog into
+  # main, so the repository matches what is on WordPress.org.
+  sync-main:
+    if: github.event_name == 'release'
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Create the release branch
+        run: git checkout -B "release/${{ needs.release.outputs.version }}"
+      - name: Stamp, push and open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.release.outputs.version }}
+          BODY: ${{ github.event.release.body }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+        run: |
+          printf '%s\n' "$BODY" > "$RUNNER_TEMP/notes.md"
+          bin/stamp-release.sh "$VERSION" "$RUNNER_TEMP/notes.md"
+          if git diff --quiet; then
+            echo "main already has $VERSION; nothing to sync."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -am "Release $VERSION"
+          git push --quiet origin "release/$VERSION"
+          gh api "repos/${GITHUB_REPOSITORY}/pulls" \
+            -f title="Release $VERSION" \
+            -f head="release/$VERSION" \
+            -f base=main \
+            -f body="Brings main up to date with the version and changelog published to WordPress.org for [$VERSION]($RELEASE_URL). Merge it so the next release starts from this version."
+          # Events caused by the default token don't start workflows, with the
+          # exception of workflow_dispatch. So start CI by hand on the new
+          # branch: its results attach to the pull request's head commit and
+          # satisfy the required status checks.
+          gh workflow run ci.yml --ref "release/$VERSION"

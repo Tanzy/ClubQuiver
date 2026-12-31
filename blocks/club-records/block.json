@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "clubquiver/club-records",
+	"version": "0.3.0",
+	"title": "Club Records",
+	"category": "widgets",
+	"icon": "awards",
+	"description": "Your club's standing records from Golden Records Online, one table per bow class.",
+	"keywords": [ "archery", "golden records", "club records", "records board" ],
+	"textdomain": "clubquiver",
+	"attributes": {
+		"round": { "type": "string", "default": "" },
+		"bowClass": { "type": "string", "default": "" },
+		"ageGroup": { "type": "string", "default": "" },
+		"showDetail": { "type": "boolean", "default": false },
+		"showDate": { "type": "boolean", "default": true },
+		"showLocation": { "type": "boolean", "default": false },
+		"showFilter": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}

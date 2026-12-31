@@ -1,0 +1,62 @@
+{
+    "name": "tanzy/clubquiver",
+    "description": "WordPress plugin that shows an archery club's Golden Records Online data. Read-only.",
+    "type": "wordpress-plugin",
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ClubQuiver\\": "src/",
+            "ClubQuiver\\Tests\\": "tests/",
+            "ClubQuiver\\MockApi\\": "dev/mock-api/src/",
+            "ClubQuiverDemo\\": "addons/clubquiver-demo/src/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "7.4.33"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "phpcs",
+        "lint:fix": "phpcbf",
+        "package": "bin/build-zip.sh",
+        "package-demo": "bin/build-demo-zip.sh",
+        "compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php src clubquiver.php uninstall.php blocks",
+        "mock-api": [
+            "Composer\\Config::disableProcessTimeout",
+            "php -S 127.0.0.1:8787 dev/mock-api/server.php"
+        ],
+        "check": [
+            "Composer\\Config::disableProcessTimeout",
+            "bin/check.sh"
+        ],
+        "dev-site": [
+            "Composer\\Config::disableProcessTimeout",
+            "bin/dev-site.sh"
+        ]
+    },
+    "scripts-descriptions": {
+        "test": "Run the PHPUnit unit tests (no WordPress needed).",
+        "lint": "Check WordPress coding standards and PHP 7.4 compatibility.",
+        "lint:fix": "Fix what phpcbf can fix automatically.",
+        "package": "Build dist/clubquiver-<version>.zip.",
+        "package-demo": "Build dist/clubquiver-demo-<version>.zip.",
+        "compat": "PHP 7.4+ compatibility check only.",
+        "mock-api": "Serve the mock Golden Records API on http://127.0.0.1:8787.",
+        "check": "Run everything CI runs (add -- --quick to skip packaging).",
+        "dev-site": "Set up a throwaway WordPress + SQLite site with the plugin and demo data (add -- serve to serve it)."
+    }
+}

@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "clubquiver/handicaps",
+	"version": "0.1.0",
+	"title": "Handicaps",
+	"category": "widgets",
+	"icon": "chart-line",
+	"description": "Your members' current handicaps from Golden Records Online, outdoor and indoor, one table per bow class.",
+	"keywords": [ "archery", "golden records", "handicap", "members" ],
+	"textdomain": "clubquiver",
+	"attributes": {
+		"bowClass": { "type": "string", "default": "" },
+		"type": { "type": "string", "default": "" },
+		"ageGroup": { "type": "string", "default": "" },
+		"order": { "type": "string", "enum": [ "handicap", "name" ], "default": "handicap" },
+		"showAgeGroup": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": false },
+		"showFilter": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}

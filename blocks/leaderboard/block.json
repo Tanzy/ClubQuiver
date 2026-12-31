@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "clubquiver/leaderboard",
+	"version": "0.2.0",
+	"title": "Personal Bests Leaderboard",
+	"category": "widgets",
+	"icon": "awards",
+	"description": "Ranked personal bests from Golden Records Online, grouped by round, bow class and age group.",
+	"keywords": [ "archery", "golden records", "leaderboard", "personal best" ],
+	"textdomain": "clubquiver",
+	"attributes": {
+		"round": { "type": "string", "default": "" },
+		"bowClass": { "type": "string", "default": "" },
+		"ageGroup": { "type": "string", "default": "" },
+		"limit": { "type": "integer", "default": 10 },
+		"showRankChange": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": true },
+		"showFilter": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}

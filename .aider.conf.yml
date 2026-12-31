@@ -1,0 +1,4 @@
+# Aider: load the shared agent guide as read-only context in every session.
+# All guidance lives in AGENTS.md; edit that, not this file.
+read:
+  - AGENTS.md
