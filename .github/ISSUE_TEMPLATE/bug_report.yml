@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not paste your API key or real member details.**
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Include any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add the Handicaps block to a page
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: clubquiver-version
+    attributes:
+      label: ClubQuiver version
+    validations:
+      required: true
+  - type: input
+    id: wp-version
+    attributes:
+      label: WordPress version
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+  - type: dropdown
+    id: data
+    attributes:
+      label: Data source
+      options:
+        - A real Golden Records Online club
+        - The ClubQuiver – Demo Data add-on
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, the sync status shown on the settings page, or PHP errors from the debug log (remove private details).
