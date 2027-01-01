@@ -30,6 +30,10 @@ readme_version="$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/p' "$S
 [ "$header_version" = "$readme_version" ] || fail "Version header ($header_version) and readme.txt Stable tag ($readme_version) differ"
 VERSION="$header_version"
 
+# The add-on always carries ClubQuiver's version (bin/stamp-release.sh keeps them together).
+main_version="$(sed -nE 's/^[[:space:]]*\*[[:space:]]*Version:[[:space:]]*([^[:space:]]+).*/\1/p' clubquiver.php | head -n1)"
+[ "$VERSION" = "$main_version" ] || fail "demo add-on version ($VERSION) must equal ClubQuiver's ($main_version)"
+
 STAGE="build-demo/$SLUG"
 rm -rf build-demo
 mkdir -p "$STAGE/src" "$STAGE/mock" dist
@@ -39,7 +43,7 @@ cp -p "$SRC"/src/*.php "$STAGE/src/"
 cp -p LICENSE "$STAGE/"
 cp -p dev/mock-api/src/Dataset.php dev/mock-api/src/MockApi.php "$STAGE/mock/"
 
-for required in "$SLUG.php" readme.txt LICENSE src/Interceptor.php src/Lifecycle.php mock/Dataset.php mock/MockApi.php; do
+for required in "$SLUG.php" readme.txt LICENSE src/Interceptor.php src/Lifecycle.php src/Updater.php mock/Dataset.php mock/MockApi.php; do
 	[ -f "$STAGE/$required" ] || fail "missing from package: $required"
 done
 

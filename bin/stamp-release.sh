@@ -10,6 +10,10 @@
 # files it publishes, then again on a branch to open a pull request that
 # brings main up to date. Run it by hand to preview the result.
 #
+# The demo data add-on (addons/clubquiver-demo) always carries the same
+# version as ClubQuiver, so it is stamped too: its header, constant, Stable tag
+# and a changelog line pointing at the release.
+#
 # Notes are GitHub release notes (Markdown). Bullets become readme.txt
 # bullets; headings, "Full Changelog" links and " by @user in <url>" tails
 # (from auto-generated notes) are dropped.
@@ -63,4 +67,19 @@ $entry" awk '
 ' readme.txt >readme.txt.new && mv readme.txt.new readme.txt
 fi
 
-echo "Stamped $VERSION into $SLUG.php and readme.txt"
+# The demo add-on, in step with the plugin.
+DEMO="addons/$SLUG-demo"
+if [ -f "$DEMO/$SLUG-demo.php" ] && [ -f "$DEMO/readme.txt" ]; then
+	sed -i -E "s/^([[:space:]]*\*[[:space:]]*Version:[[:space:]]*)[^[:space:]]+/\1$VERSION/" "$DEMO/$SLUG-demo.php"
+	sed -i -E "s/(define\( *'CLUBQUIVER_DEMO_VERSION', *')[^']+(')/\1$VERSION\2/" "$DEMO/$SLUG-demo.php"
+	sed -i -E "s/^(Stable tag:[[:space:]]*).*/\1$VERSION/" "$DEMO/readme.txt"
+	if ! grep -q "^= $VERSION =" "$DEMO/readme.txt"; then
+		ENTRY="= $VERSION =
+* Released with ClubQuiver $VERSION." awk '
+			{ print }
+			/^== Changelog ==/ && !done { print ""; print ENVIRON["ENTRY"]; print ""; done = 1; getline; if ($0 != "") print }
+		' "$DEMO/readme.txt" >"$DEMO/readme.txt.new" && mv "$DEMO/readme.txt.new" "$DEMO/readme.txt"
+	fi
+fi
+
+echo "Stamped $VERSION into $SLUG.php, readme.txt and the demo add-on"
