@@ -201,6 +201,8 @@ wp clubquiver status        # last run's results and stored row counts
 
 # For developers
 
+The code is at <https://github.com/Tanzy/ClubQuiver>. Bug reports, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), and use the issue templates on GitHub.
+
 ## How it works
 
 ```

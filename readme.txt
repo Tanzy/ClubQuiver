@@ -25,7 +25,9 @@ ClubQuiver copies your club's data from Golden Records Online into WordPress on 
 * Respects the API's rate limits; your pages never wait on the API.
 * Privacy first: only members who have given consent in Golden Records Online are named, juniors are shown by initials, and contact details, dates of birth and notes are never copied.
 
-Source code and issue tracker: https://github.com/Tanzy/ClubQuiver
+Source code, issue tracker and contributing guide: https://github.com/Tanzy/ClubQuiver
+
+Found a bug or have an idea? Open an issue on GitHub. Pull requests are welcome: see CONTRIBUTING.md in the repository. Help with using the plugin goes in the support forum.
 
 This plugin is not made or endorsed by Golden Records Online or Toxik Software Ltd.
 
