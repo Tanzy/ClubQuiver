@@ -28,6 +28,17 @@ final class DemoUpdaterTest extends TestCase {
 		$this->assertSame( self::BASE . 'clubquiver-demo-0.2.0.zip', $found['package'] );
 	}
 
+	public function test_plugin_zip_next_to_the_demo_zip_is_not_mistaken_for_it(): void {
+		$assets = array(
+			array( 'name' => 'clubquiver-1.1.0.zip', 'browser_download_url' => self::BASE . 'clubquiver-1.1.0.zip' ),
+			array( 'name' => 'clubquiver-demo-1.1.0.zip', 'browser_download_url' => self::BASE . 'clubquiver-demo-1.1.0.zip' ),
+		);
+		$found  = Updater::from_release( array( 'assets' => $assets ) );
+		$this->assertSame( '1.1.0', $found['version'] );
+		$this->assertSame( self::BASE . 'clubquiver-demo-1.1.0.zip', $found['package'] );
+		$this->assertNull( Updater::from_release( array( 'assets' => array( $assets[0] ) ) ) );
+	}
+
 	public function test_release_without_the_zip_offers_nothing(): void {
 		$this->assertNull( Updater::from_release( array( 'assets' => array() ) ) );
 		$this->assertNull( Updater::from_release( array( 'tag_name' => '1.0.0' ) ) );

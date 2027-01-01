@@ -292,7 +292,7 @@ One-time setup:
 To release (works from the GitHub mobile app):
 
 1. **Releases → Draft a new release.** Create a tag that is the new version with no prefix, for example `1.0.1`, targeting `main`. Write the release notes as a bullet list of what changed. These become the changelog on WordPress.org. "Generate release notes" works too.
-2. Click **Publish release**. The **Release to WordPress.org** workflow runs the tests, puts the version and your notes into the plugin header, `readme.txt` Stable tag and `readme.txt` changelog, and publishes to `trunk` and `tags/1.0.1`.
+2. Click **Publish release**. The **Release to WordPress.org** workflow runs the tests, puts the version and your notes into the plugin header, `readme.txt` Stable tag and `readme.txt` changelog, and publishes to `trunk` and `tags/1.0.1`. It also attaches the plugin zip (`clubquiver-1.0.1.zip`, the same package sent to WordPress.org) and the demo add-on zip (`clubquiver-demo-1.0.1.zip`) to the GitHub release.
 3. The workflow then opens a pull request called "Release 1.0.1" that puts the same version and changelog into `main`. Merge it.
 
 Pre-releases and drafts do nothing. A version that already exists on WordPress.org is never overwritten, so fix a bad release with a new version. To rehearse, use **Actions → Release to WordPress.org → Run workflow**: it lists what would be committed and commits nothing. Banners, icons and screenshots for the plugin page go in a `.wordpress-org/` folder (copied to SVN `assets/`, not into the plugin zip).
