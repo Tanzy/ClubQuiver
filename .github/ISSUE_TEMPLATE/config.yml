@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question about using ClubQuiver
+    url: https://wordpress.org/support/plugin/clubquiver/
+    about: Help with setup and everyday use goes in the WordPress.org support forum.
+  - name: Report a security problem
+    url: https://github.com/Tanzy/ClubQuiver/security/advisories/new
+    about: Please report security issues privately, not in a public issue.
