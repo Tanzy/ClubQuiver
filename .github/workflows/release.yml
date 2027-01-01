@@ -82,6 +82,14 @@ jobs:
         run: bin/stamp-release.sh "${{ steps.version.outputs.version }}" "$RUNNER_TEMP/notes.md"
       - name: Build plugin package
         run: bin/build-zip.sh
+      # Keep the exact zip that was built from what is published, so the
+      # release-assets job attaches the same package to the GitHub release.
+      - name: Keep the plugin zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: plugin-zip
+          path: dist/clubquiver-${{ steps.version.outputs.version }}.zip
+          if-no-files-found: error
       # Pinned to a commit so an upstream change can't alter what gets your
       # SVN password; Dependabot proposes updates. 10up's action copies the
       # build directory to trunk, copies trunk to tags/<version>, copies
@@ -97,11 +105,12 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           BUILD_DIR: build/clubquiver
 
-  # Attaches the demo data add-on's zip to the GitHub release, where
-  # people download it and where the add-on's own update check looks.
+  # Attaches the plugin zip (the package published to WordPress.org) and the
+  # demo data add-on's zip to the GitHub release, where people download them
+  # and where the add-on's own update check looks.
   # The add-on has the same version as the release, so the zip is named
   # clubquiver-demo-<version>.zip. Re-running replaces it.
-  demo-addon:
+  release-assets:
     if: github.event_name == 'release'
     needs: release
     runs-on: ubuntu-latest
@@ -127,11 +136,15 @@ jobs:
           bin/stamp-release.sh "$VERSION" "$RUNNER_TEMP/notes.md"
       - name: Build the demo add-on
         run: bin/build-demo-zip.sh
-      - name: Attach it to the release
+      - uses: actions/download-artifact@v4
+        with:
+          name: plugin-zip
+          path: plugin-zip
+      - name: Attach both zips to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" dist/clubquiver-demo-*.zip --clobber
+        run: gh release upload "$TAG" plugin-zip/clubquiver-*.zip dist/clubquiver-demo-*.zip --clobber
 
   # Opens a pull request that puts the released version and changelog into
   # main, so the repository matches what is on WordPress.org.
