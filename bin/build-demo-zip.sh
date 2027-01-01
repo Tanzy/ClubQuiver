@@ -39,7 +39,7 @@ cp -p "$SRC"/src/*.php "$STAGE/src/"
 cp -p LICENSE "$STAGE/"
 cp -p dev/mock-api/src/Dataset.php dev/mock-api/src/MockApi.php "$STAGE/mock/"
 
-for required in "$SLUG.php" readme.txt LICENSE src/Interceptor.php src/Lifecycle.php mock/Dataset.php mock/MockApi.php; do
+for required in "$SLUG.php" readme.txt LICENSE src/Interceptor.php src/Lifecycle.php src/Updater.php mock/Dataset.php mock/MockApi.php; do
 	[ -f "$STAGE/$required" ] || fail "missing from package: $required"
 done
 

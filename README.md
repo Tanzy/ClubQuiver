@@ -163,7 +163,7 @@ All three blocks show visitors a small filter above the tables, so they can narr
 The separate **ClubQuiver – Demo Data** add-on fills the plugin with an invented club, "Mockingbird Bowmen" (about 40 archers, five seasons of scores, records, personal bests and handicaps), so you can build and show your pages before you have a key. It never contacts Golden Records Online, and if a real key is saved it isn't used or sent anywhere while the add-on is active.
 
 1. Install and activate ClubQuiver first (version 1.0.0 or later).
-2. Upload the demo zip (`clubquiver-demo-…zip`) under **Plugins → Add New Plugin → Upload Plugin** and activate it.
+2. Download `clubquiver-demo-….zip` from the **Assets** of the [latest release](https://github.com/tanzy/clubquiver/releases/latest), then upload it under **Plugins → Add New Plugin → Upload Plugin** and activate it.
 3. The demo data loads in the background within a minute or so. Refresh **Settings → ClubQuiver** to follow it; **Sync now** starts it again.
 4. Add the blocks to a page as described above.
 
@@ -253,10 +253,12 @@ Then, on a development site, add `define( 'CLUBQUIVER_API_BASE_URL', 'http://127
 `addons/clubquiver-demo` is a separate plugin, **ClubQuiver – Demo Data**, for showing the plugin on a hosted or test site before you have an API key. While it is active, the main plugin's requests to Golden Records Online are answered on the site itself (through WordPress's `pre_http_request` filter) with the mock's invented club, "Mockingbird Bowmen". No server, network call or key is needed, and a saved real key is never sent while it is active.
 
 1. Install and activate ClubQuiver (the main zip).
-2. Upload the demo zip (`clubquiver-demo-<version>-<commit>` from the CI run's Artifacts, or `composer package-demo` locally) under **Plugins → Add New → Upload Plugin** and activate it.
+2. Upload the demo zip (`clubquiver-demo-<version>.zip` from the Assets of a GitHub release, `clubquiver-demo-<version>-<commit>` from a CI run's Artifacts, or `composer package-demo` locally) under **Plugins → Add New → Upload Plugin** and activate it.
 3. The first sync starts on the next page load and finishes within a minute or so (WP-Cron runs when the site gets visits; refresh **Settings → ClubQuiver** to follow it). Then add the blocks to a page.
 
 To switch to real data, deactivate the add-on, save your API key and click **Sync now**; the real sync replaces the demo rows. With no key saved, deactivating it simply stops syncing.
+
+The add-on is not on WordPress.org. Each GitHub release has its zip attached (the release workflow builds it, named after the add-on's own version), and the add-on checks the latest release for updates through the `Update URI` header (`src/Updater.php`), so new versions appear on the Plugins screen with "Update now". The check runs only while the add-on is active, and ClubQuiver itself has none: it updates from WordPress.org. Bump the add-on's version (three places, see `bin/build-demo-zip.sh`) when it changes, or the release's zip keeps the old name.
 
 The main plugin supports this through the `clubquiver_api_key` filter, which the add-on uses to supply a key when none is saved. The add-on's data comes from `dev/mock-api/src`, copied in by `bin/build-demo-zip.sh`, so the plugin, its tests and the demo all use the same invented club.
 

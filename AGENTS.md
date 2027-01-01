@@ -46,7 +46,7 @@ src/Cli/Command.php       `wp clubquiver sync [--force]`, `wp clubquiver status`
 src/Security/KeyVault     libsodium encryption of the API key, keyed from AUTH_KEY
 src/Support/              Clock and KeyValueStore seams (System/Option for WP, Fake/Memory for tests)
 blocks/<name>/            block.json, index.js (editor), view.js (front-end filter), style.css, *.asset.php
-addons/clubquiver-demo/   demo add-on: Interceptor (pre_http_request), Lifecycle (activate/deactivate)
+addons/clubquiver-demo/   demo add-on: Interceptor (pre_http_request), Lifecycle (activate/deactivate), Updater (update check against GitHub releases)
 dev/mock-api/             mock API server + Dataset/MockApi classes (also bundled into the demo add-on)
 tests/Unit/               PHPUnit tests; tests/Fakes/ has FakeTransport, FakeClock, MemoryWriter, MockApiTransport, Fixtures
 tests/bootstrap.php       Composer autoload + stubs for the few WP functions the tested classes call
@@ -113,7 +113,7 @@ Golden Records API --(WP-Cron, rate-limited, resumable)--> wp_clubquiver_* table
 
 `bin/build-zip.sh` packages **git-tracked files only**, minus `.distignore`, so new files are not in the zip until they are committed, and new development-only files need a `.distignore` line. It fails on version mismatches, missing required files, development files in the package, or PHP syntax errors. The demo add-on build (`bin/build-demo-zip.sh`) copies `dev/mock-api/src` into its `mock/` folder. CI uploads both as workflow artifacts (never releases).
 
-**Releasing to WordPress.org:** publishing a GitHub release (tag = version, e.g. `1.0.1`, notes = changelog) runs `.github/workflows/release.yml`: `composer check`, then `bin/stamp-release.sh` writes the version into `clubquiver.php` and `readme.txt` (Stable tag and a changelog entry from the release notes), `bin/build-zip.sh` builds `build/clubquiver/`, and the pinned `10up/action-wordpress-plugin-deploy` publishes it to SVN `trunk`, `tags/<version>` and (from `.wordpress-org/`) `assets/`. A `sync-main` job then opens a PR to put the same stamp into `main`. Secrets `SVN_USERNAME` and `SVN_PASSWORD` live in the `wordpress-org` environment. Do not bump the version by hand for a release; do keep the three version places equal on `main` (the stamping script and `build-zip.sh` rely on it). Never hand-edit SVN; fix forward with a new version.
+**Releasing to WordPress.org:** publishing a GitHub release (tag = version, e.g. `1.0.1`, notes = changelog) runs `.github/workflows/release.yml`: `composer check`, then `bin/stamp-release.sh` writes the version into `clubquiver.php` and `readme.txt` (Stable tag and a changelog entry from the release notes), `bin/build-zip.sh` builds `build/clubquiver/`, and the pinned `10up/action-wordpress-plugin-deploy` publishes it to SVN `trunk`, `tags/<version>` and (from `.wordpress-org/`) `assets/`. The `demo-addon` job attaches `clubquiver-demo-<its own version>.zip` to the release, which the add-on's Updater reads (so the add-on's version must be bumped when it changes). A `sync-main` job then opens a PR to put the same stamp into `main`. Secrets `SVN_USERNAME` and `SVN_PASSWORD` live in the `wordpress-org` environment. Do not bump the version by hand for a release; do keep the three version places equal on `main` (the stamping script and `build-zip.sh` rely on it). Never hand-edit SVN; fix forward with a new version.
 
 ## Working in a cloud sandbox
 

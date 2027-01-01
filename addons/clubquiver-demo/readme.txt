@@ -3,7 +3,7 @@ Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: clubquiver
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -20,13 +20,18 @@ The names are invented. Personal details in the demo data (addresses, emails, ph
 == Installation ==
 
 1. Install and activate ClubQuiver for Golden Records, version 1.0.0 or later.
-2. Upload clubquiver-demo.zip under Plugins → Add New → Upload Plugin, and activate it.
+2. Download clubquiver-demo-….zip from the Assets of the latest release at https://github.com/tanzy/clubquiver/releases/latest and upload it under Plugins → Add New → Upload Plugin, and activate it.
 3. The demo data loads in the background within a minute or so. Settings → ClubQuiver shows progress; "Sync now" starts it again.
 4. Add the Personal Bests Leaderboard, Club Records or Handicaps block to a page.
 
 To switch to your club's real data, deactivate this add-on, save your API key under Settings → ClubQuiver and click "Sync now". The real sync replaces the demo data.
 
+Updates: this add-on is not on WordPress.org. While it is active, new versions published on GitHub appear on the Plugins screen as usual.
+
 == Changelog ==
+
+= 0.2.0 =
+* Updates now come from GitHub releases, shown on the Plugins screen.
 
 = 0.1.0 =
 * First version.
