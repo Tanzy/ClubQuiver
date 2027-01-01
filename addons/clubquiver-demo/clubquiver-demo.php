@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ClubQuiver – Demo Data
  * Description:       Shows ClubQuiver for Golden Records working without an API key. Its requests to Golden Records Online are answered on your site with invented data for a made-up club ("Mockingbird Bowmen"). For demonstrations only: deactivate it to use your real club's data.
- * Version:           0.2.0
+ * Version:           1.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Requires Plugins:  clubquiver
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CLUBQUIVER_DEMO_VERSION', '0.2.0' );
+define( 'CLUBQUIVER_DEMO_VERSION', '1.0.0' );
 
 /*
  * The invented club comes from the main repository's dev/mock-api/src. The

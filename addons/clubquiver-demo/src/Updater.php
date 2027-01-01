@@ -6,8 +6,7 @@
  * its zip attached, named clubquiver-demo-<version>.zip. Through WordPress's
  * Update URI header this class offers the newest one on the Plugins screen,
  * with the usual "Update now" link and auto-updates. The version is read from
- * the asset's file name, because the release tag is ClubQuiver's version, not
- * the add-on's. ClubQuiver itself has no such check: it updates from
+ * the asset's file name (the add-on has the same version as the release). ClubQuiver itself has no such check: it updates from
  * WordPress.org.
  *
  * @package ClubQuiverDemo

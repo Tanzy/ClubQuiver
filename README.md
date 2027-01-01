@@ -258,7 +258,7 @@ Then, on a development site, add `define( 'CLUBQUIVER_API_BASE_URL', 'http://127
 
 To switch to real data, deactivate the add-on, save your API key and click **Sync now**; the real sync replaces the demo rows. With no key saved, deactivating it simply stops syncing.
 
-The add-on is not on WordPress.org. Each GitHub release has its zip attached (the release workflow builds it, named after the add-on's own version), and the add-on checks the latest release for updates through the `Update URI` header (`src/Updater.php`), so new versions appear on the Plugins screen with "Update now". The check runs only while the add-on is active, and ClubQuiver itself has none: it updates from WordPress.org. Bump the add-on's version (three places, see `bin/build-demo-zip.sh`) when it changes, or the release's zip keeps the old name.
+The add-on is not on WordPress.org. Each GitHub release has its zip attached (the release workflow builds it as `clubquiver-demo-<version>.zip`; it always has the same version as ClubQuiver), and the add-on checks the latest release for updates through the `Update URI` header (`src/Updater.php`), so new versions appear on the Plugins screen with "Update now". The check runs only while the add-on is active, and ClubQuiver itself has none: it updates from WordPress.org.
 
 The main plugin supports this through the `clubquiver_api_key` filter, which the add-on uses to supply a key when none is saved. The add-on's data comes from `dev/mock-api/src`, copied in by `bin/build-demo-zip.sh`, so the plugin, its tests and the demo all use the same invented club.
 
